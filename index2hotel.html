@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="LuxStay — Premium Hotel Reservation System. Search, book, and manage luxury hotel rooms with ease.">
+    <title>LuxStay — Hotel Reservation System</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏨</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ═══ NAVBAR ═══ -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-brand" onclick="app.renderPage('home');return false;">
+            <div class="logo-icon">🏨</div>
+            <div class="nav-brand-text">
+                <span class="nav-brand-name">LuxStay</span>
+                <span class="nav-brand-tagline">Premium Hospitality</span>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#" data-page="home" class="active">Home</a></li>
+            <li><a href="#" data-page="rooms">Rooms</a></li>
+            <li><a href="#" data-page="reservations">Reservations</a></li>
+        </ul>
+    </nav>
+
+    <!-- ═══ TOAST CONTAINER ═══ -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- ═══ MODAL OVERLAY ═══ -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="modal-content"></div>
+    </div>
+
+    <!-- ═══════════════ PAGE: HOME ═══════════════ -->
+    <div class="page-view active" id="page-home">
+        <section class="hero">
+            <div class="hero-particles" id="hero-particles"></div>
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="dot"></span> Now accepting reservations
+                </div>
+                <h1>Experience <span class="gradient-text">Luxury</span><br>Like Never Before</h1>
+                <p>Discover world-class rooms, seamless booking, and unforgettable stays. Your perfect getaway is just a
+                    click away.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-lg" id="cta-explore">Explore Rooms →</button>
+                    <button class="btn btn-secondary btn-lg" id="cta-reservations">My Reservations</button>
+                </div>
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-rooms">34</div>
+                        <div class="stat-label">Total Rooms</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-bookings">0</div>
+                        <div class="stat-label">Active Bookings</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-categories">3</div>
+                        <div class="stat-label">Room Categories</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ═══════════════ PAGE: ROOMS ═══════════════ -->
+    <div class="page-view" id="page-rooms">
+        <section class="section">
+            <div class="section-header">
+                <div class="section-label">Our Collection</div>
+                <h2 class="section-title">Find Your Perfect Room</h2>
+                <p class="section-subtitle">From cozy standards to lavish suites, every room is designed for exceptional
+                    comfort.</p>
+            </div>
+
+            <!-- Search & Filter -->
+            <div class="search-filter-bar" id="search-bar">
+                <div class="search-input-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="search-input" placeholder="Search rooms by name, type, or amenity…">
+                </div>
+                <select class="filter-select" id="filter-category">
+                    <option value="all">All Categories</option>
+                    <option value="standard">Standard</option>
+                    <option value="deluxe">Deluxe</option>
+                    <option value="suite">Suite</option>
+                </select>
+                <select class="filter-select" id="filter-price">
+                    <option value="all">Sort by Price</option>
+                    <option value="low">Price: Low → High</option>
+                    <option value="high">Price: High → Low</option>
+                </select>
+                <select class="filter-select" id="filter-availability">
+                    <option value="all">All Availability</option>
+                    <option value="available">Available Only</option>
+                </select>
+            </div>
+
+            <!-- Room Cards Grid -->
+            <div class="rooms-grid" id="rooms-grid">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+    </div>
+
+    <!-- ═══════════════ PAGE: RESERVATIONS ═══════════════ -->
+    <div class="page-view" id="page-reservations">
+        <section class="section">
+            <div class="section-header">
+                <div class="section-label">Your Bookings</div>
+                <h2 class="section-title">Manage Reservations</h2>
+                <p class="section-subtitle">View, manage, or cancel your hotel room reservations.</p>
+            </div>
+
+            <div id="reservations-list">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+    </div>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer class="footer">
+        <p>© 2026 <strong>LuxStay</strong> Hotel Reservation System — Built with ♥ using JavaScript OOP &amp;
+            localStorage</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
